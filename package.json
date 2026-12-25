@@ -1,0 +1,40 @@
+{
+  "name": "@snadtochii/guild-rules",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESLint, TypeScript and Prettier settings shared by every project",
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "exports": {
+    "./eslint": "./eslint.js",
+    "./prettier": "./prettier.js",
+    "./tsconfig/app.json": "./tsconfig/app.json",
+    "./tsconfig/node.json": "./tsconfig/node.json"
+  },
+  "files": [
+    "eslint.js",
+    "prettier.js",
+    "tsconfig"
+  ],
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "test": "node --test"
+  },
+  "prettier": "./prettier.js",
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "typescript-eslint": "8.77.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=10.0.0",
+    "typescript": ">=5.9.0 <6.1.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}
