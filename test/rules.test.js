@@ -60,6 +60,7 @@ test('ESLint accepts clean code', async () => {
   const script = "process.stdout.write('done');\n";
   assert.deepEqual(await reportedRules('src/a.tsx', component), []);
   assert.deepEqual(await reportedRules('scripts/a.mjs', script), []);
+  assert.deepEqual(await reportedRules('scripts/a.cjs', script), []);
 });
 
 test('ESLint skips generated files and other worktrees', async () => {

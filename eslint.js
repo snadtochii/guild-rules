@@ -44,7 +44,7 @@ export const react = [
   },
   {
     name: 'guild-rules/node-scripts',
-    files: ['scripts/**/*.{js,mjs}'],
+    files: ['scripts/**'],
     languageOptions: {
       globals: globals.node,
     },
