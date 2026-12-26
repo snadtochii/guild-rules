@@ -10,7 +10,7 @@ The [guild](https://github.com/snadtochii/feature-pipeline/tree/main/plugins/gui
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `@snadtochii/guild-rules/eslint`             | `react`: the recommended ESLint and typescript-eslint rules, React hooks, JSX accessibility, and braces on every `if`, `for` and `while` |
 | `@snadtochii/guild-rules/tsconfig/app.json`  | Strict TypeScript for app code                                                                                                           |
-| `@snadtochii/guild-rules/tsconfig/node.json` | Strict TypeScript for config files and scripts                                                                                           |
+| `@snadtochii/guild-rules/tsconfig/node.json` | Strict TypeScript for config files and TypeScript scripts                                                                                |
 | `@snadtochii/guild-rules/prettier`           | Single quotes, trailing commas, 100 columns                                                                                              |
 
 The plugin versions are pinned, so one version of this package always means the same rules.
@@ -52,9 +52,11 @@ export default react;
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "scripts/**/*.mjs"]
+  "include": ["vite.config.ts", "scripts"]
 }
 ```
+
+JavaScript scripts are read for their types but not type-checked. Write a script in TypeScript to have it checked.
 
 `package.json`, in a project that uses Prettier:
 

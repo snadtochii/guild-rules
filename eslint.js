@@ -22,7 +22,6 @@ export const react = [
   ...tseslint.configs.recommended,
   {
     name: 'guild-rules/braces',
-    files: ['**/*.{ts,tsx,js,mjs}'],
     rules: {
       curly: ['error', 'all'],
     },

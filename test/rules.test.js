@@ -22,6 +22,12 @@ const rejected = [
     'export const a = (b: boolean) => {\n  if (b) return 1;\n  return 2;\n};\n',
   ],
   ['curly', 'scripts/a.mjs', 'export const a = (b) => {\n  if (b) return 1;\n  return 2;\n};\n'],
+  [
+    'curly',
+    'vite.config.mts',
+    'export const a = (b: boolean) => {\n  if (b) return 1;\n  return 2;\n};\n',
+  ],
+  ['curly', 'scripts/a.cjs', 'exports.a = (b) => {\n  if (b) return 1;\n  return 2;\n};\n'],
   ['no-undef', 'scripts/a.mjs', 'window.close();\n'],
   [
     'preserve-caught-error',
@@ -82,7 +88,7 @@ const UNTYPED_PARAMETER = 7006;
 const UNUSED_NAME = 6133;
 const SWITCH_FALLTHROUGH = 7029;
 
-test('TypeScript rejects untyped parameters everywhere', () => {
+test('TypeScript rejects untyped parameters in app and config files', () => {
   assert.deepEqual(typeErrors('app', 'export const a = (b) => b;'), [UNTYPED_PARAMETER]);
   assert.deepEqual(typeErrors('node', 'export const a = (b) => b;'), [UNTYPED_PARAMETER]);
 });
