@@ -8,14 +8,14 @@ export const react = [
   {
     name: 'guild-rules/ignores',
     ignores: [
-      '.claude/worktrees',
-      '.nitro',
-      '.output',
-      '.tanstack',
-      '.vinxi',
-      'dev-dist',
-      'dist',
-      'src/routeTree.gen.ts',
+      '**/.claude/worktrees',
+      '**/.nitro',
+      '**/.output',
+      '**/.tanstack',
+      '**/.vinxi',
+      '**/dev-dist',
+      '**/dist',
+      '**/routeTree.gen.ts',
     ],
   },
   js.configs.recommended,
@@ -44,7 +44,7 @@ export const react = [
   },
   {
     name: 'guild-rules/node-scripts',
-    files: ['scripts/**'],
+    files: ['**/scripts/**'],
     languageOptions: {
       globals: globals.node,
     },

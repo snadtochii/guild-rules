@@ -61,11 +61,26 @@ test('ESLint accepts clean code', async () => {
   assert.deepEqual(await reportedRules('src/a.tsx', component), []);
   assert.deepEqual(await reportedRules('scripts/a.mjs', script), []);
   assert.deepEqual(await reportedRules('scripts/a.cjs', script), []);
+  assert.deepEqual(await reportedRules('packages/core/scripts/a.mjs', script), []);
 });
 
-test('ESLint skips generated files and other worktrees', async () => {
-  for (const ignored of ['src/routeTree.gen.ts', 'dist/a.js', '.claude/worktrees/b/src/a.ts']) {
-    assert.equal(await eslint.isPathIgnored(path.join(root, ignored)), true);
+test('ESLint skips generated files and other worktrees, in every package', async () => {
+  for (const ignored of [
+    'src/routeTree.gen.ts',
+    'dist/a.js',
+    '.claude/worktrees/b/src/a.ts',
+    'apps/web/src/routeTree.gen.ts',
+    'apps/web/dist/a.js',
+    'apps/web/.output/server/index.mjs',
+    'packages/core/dist/a.js',
+  ]) {
+    assert.equal(await eslint.isPathIgnored(path.join(root, ignored)), true, ignored);
+  }
+});
+
+test('ESLint lints the source files of every package', async () => {
+  for (const linted of ['src/a.ts', 'apps/web/src/a.tsx', 'packages/core/src/distance/a.ts']) {
+    assert.equal(await eslint.isPathIgnored(path.join(root, linted)), false, linted);
   }
 });
 
