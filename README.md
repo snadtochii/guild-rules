@@ -20,8 +20,10 @@ The plugin versions are pinned, so one version of this package always means the 
 The package is installed from GitHub, not from npm:
 
 ```sh
-pnpm add -D eslint typescript "github:snadtochii/guild-rules#semver:^1.0.0"
+pnpm add -D "github:snadtochii/guild-rules#semver:^1.0.0" eslint@^10 typescript@~6.0
 ```
+
+Keep both versions as written. The rules need ESLint 10, and typescript-eslint does not support TypeScript 7 yet: with it, ESLint stops before it checks a file.
 
 `eslint.config.js`:
 
@@ -88,7 +90,7 @@ A rule starts in the project that needs it, and moves here when a second project
 
 1. Change the setting, and add code that the rule must reject to `test/rules.test.js`.
 2. Run `pnpm lint` and `pnpm test`.
-3. Raise `version` in `package.json`: the minor number for a new or stricter rule, the major number when projects must edit their own files to upgrade.
+3. Raise `version` in `package.json`: the last number for a fix, the minor number for a new or stricter rule, the major number when projects must edit their own files to upgrade.
 4. After the merge, tag that commit on `main` with the same version, for example `git tag v1.1.0 && git push origin v1.1.0`.
 
 ## Update a project
