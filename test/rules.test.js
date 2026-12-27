@@ -10,9 +10,11 @@ import ts from 'typescript';
 const root = path.resolve(import.meta.dirname, '..');
 const eslint = new ESLint({ cwd: root, overrideConfigFile: true, overrideConfig: react });
 
-const reportedRules = async (filePath, code) => {
+const ERROR = 2;
+
+const lintMessages = async (filePath, code) => {
   const [result] = await eslint.lintText(code, { filePath: path.join(root, filePath) });
-  return result.messages.map((message) => message.ruleId ?? message.message);
+  return result.messages;
 };
 
 const rejected = [
@@ -50,18 +52,19 @@ const rejected = [
 ];
 
 for (const [rule, filePath, code] of rejected) {
-  test(`ESLint reports ${rule} in ${filePath}`, async () => {
-    assert.ok((await reportedRules(filePath, code)).includes(rule));
+  test(`ESLint fails on ${rule} in ${filePath}`, async () => {
+    const reported = (await lintMessages(filePath, code)).find(({ ruleId }) => ruleId === rule);
+    assert.equal(reported?.severity, ERROR);
   });
 }
 
 test('ESLint accepts clean code', async () => {
   const component = 'export const A = () => <img src="a.png" alt="A" />;\n';
   const script = "process.stdout.write('done');\n";
-  assert.deepEqual(await reportedRules('src/a.tsx', component), []);
-  assert.deepEqual(await reportedRules('scripts/a.mjs', script), []);
-  assert.deepEqual(await reportedRules('scripts/a.cjs', script), []);
-  assert.deepEqual(await reportedRules('packages/core/scripts/a.mjs', script), []);
+  assert.deepEqual(await lintMessages('src/a.tsx', component), []);
+  assert.deepEqual(await lintMessages('scripts/a.mjs', script), []);
+  assert.deepEqual(await lintMessages('scripts/a.cjs', script), []);
+  assert.deepEqual(await lintMessages('packages/core/scripts/a.mjs', script), []);
 });
 
 test('ESLint skips generated files and other worktrees, in every package', async () => {
