@@ -95,9 +95,11 @@ A rule starts in the project that needs it, and moves here when a second project
 
 ## Update a project
 
+Put the new version in the range:
+
 ```sh
-pnpm update @snadtochii/guild-rules
+pnpm add -D "github:snadtochii/guild-rules#semver:^1.2.0"
 pnpm lint
 ```
 
-A project stays on its version until you run this.
+A project stays on its version until you run this. The old range would not do: with it, pnpm 12 keeps the version it has. `pnpm update` works too, but pnpm 11 then updates other packages as well.
