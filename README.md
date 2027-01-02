@@ -90,14 +90,16 @@ A rule starts in the project that needs it, and moves here when a second project
 
 1. Change the setting, and add code that the rule must reject to `test/rules.test.js`. Set a rule to `error`, because lint passes with a warning.
 2. Run `pnpm lint` and `pnpm test`.
-3. Raise `version` in `package.json`: the last number for a fix, the minor number for a new or stricter rule, the major number when projects must edit their own files to upgrade.
+3. Raise `version` in `package.json`: the last number for a fix, the minor number for a new or stricter rule, the major number when projects must edit their own files to upgrade. Put the new version into the command under [Update a project](#update-a-project) as well.
 4. After the merge, tag that commit on `main` with the same version, for example `git tag v1.1.0 && git push origin v1.1.0`.
 
 ## Update a project
 
+Put the new version in the range:
+
 ```sh
-pnpm update @snadtochii/guild-rules
+pnpm add -D "github:snadtochii/guild-rules#semver:^1.2.0"
 pnpm lint
 ```
 
-A project stays on its version until you run this.
+A project stays on its version until you run this. The old range would not do: with it, pnpm 12 keeps the version it has. `pnpm update` works too, but pnpm 11 then updates other packages as well.
